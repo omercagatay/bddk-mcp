@@ -1,7 +1,8 @@
 """Metrics of the retrieval benchmark for every first stage x reranker combination.
 
 A question's relevant passages are the chunks that overlap its evidence quote, plus (with --judgments)
-the chunks a pooled relevance judgement graded 1 or 2. Its relevant documents are the gold document, the
+the chunks a pooled relevance judgement graded 2 ("answers it"); chunks graded 1 ("partly") count only in
+nDCG. Its relevant documents are the gold document, the
 documents the question writer listed as also answering it, and the documents of judged-relevant chunks.
 A reranked system reorders the first stage's top --depth chunks by the reranker's score.
 
@@ -137,7 +138,7 @@ def main() -> None:
                     {
                         "id": question["id"],
                         "style": question["style"],
-                        "passage_rank": first_rank(ranking, set(graded)),
+                        "passage_rank": first_rank(ranking, {rowid for rowid, grade in graded.items() if grade == 2}),
                         "doc_rank": first_rank(docs, relevant_docs[question["id"]]),
                         "ndcg": ndcg(ranking, graded),
                         "top": ranking[:CUTOFF],
