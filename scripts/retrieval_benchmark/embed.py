@@ -28,12 +28,12 @@ def corpus_vectors(corpus: str) -> np.ndarray:
     return np.stack([np.frombuffer(row[0], dtype=np.float16) for row in rows])
 
 
-def load_model(spec: EmbeddingSpec):
+def load_model(spec: EmbeddingSpec, device: str = "cpu"):
     import torch
     from sentence_transformers import SentenceTransformer
 
     torch.set_num_threads(4)
-    model = SentenceTransformer(spec.name, trust_remote_code=spec.trust_remote_code, device="cpu")
+    model = SentenceTransformer(spec.name, trust_remote_code=spec.trust_remote_code, device=device)
     model.max_seq_length = min(spec.max_seq_length, model.max_seq_length or spec.max_seq_length)
     return model
 
@@ -69,6 +69,7 @@ def main() -> None:
     parser.add_argument("--queries", help="questions JSON; embeds the questions instead of the chunks")
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--no-remote-code", action="store_true", help="skip models that need trust_remote_code")
+    parser.add_argument("--device", default="cpu", help="cpu or cuda")
     parser.add_argument("--bf16", action="store_true", help="bfloat16 autocast (AMX); about 2.5x faster on CPU")
     parser.add_argument("--limit", type=int, default=0, help="smoke test: embed only the first N chunks")
     args = parser.parse_args()
@@ -88,7 +89,7 @@ def main() -> None:
             if args.queries:
                 questions = json.loads(Path(args.queries).read_text())
                 texts = [question["question"] for question in questions]
-                model = load_model(spec)
+                model = load_model(spec, args.device)
                 vectors = encode(model, spec, texts, query=True, batch_size=args.batch_size, bf16=False)
             elif spec.from_corpus:
                 vectors = corpus_vectors(args.corpus)
@@ -97,7 +98,7 @@ def main() -> None:
                 _, texts = load_chunks(args.corpus)
                 if args.limit:
                     texts = texts[: args.limit]
-                model = load_model(spec)
+                model = load_model(spec, args.device)
                 loaded = time.time()
                 parts = []
                 partial = target.parent / f"{spec.slug}.partial"

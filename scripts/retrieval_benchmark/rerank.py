@@ -24,11 +24,11 @@ _QWEN_TASK = "Given a web search query, retrieve relevant passages that answer t
 
 
 class CrossEncoderScorer:
-    def __init__(self, spec: RerankerSpec) -> None:
+    def __init__(self, spec: RerankerSpec, device: str) -> None:
         from sentence_transformers import CrossEncoder
 
         self._model = CrossEncoder(
-            spec.name, max_length=spec.max_length, trust_remote_code=spec.trust_remote_code, device="cpu"
+            spec.name, max_length=spec.max_length, trust_remote_code=spec.trust_remote_code, device=device
         )
 
     def score(self, pairs: list[tuple[str, str]]) -> list[float]:
@@ -36,13 +36,14 @@ class CrossEncoderScorer:
 
 
 class Qwen3Scorer:
-    def __init__(self, spec: RerankerSpec) -> None:
+    def __init__(self, spec: RerankerSpec, device: str) -> None:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self._torch = torch
         self._tokenizer = AutoTokenizer.from_pretrained(spec.name, padding_side="left")
-        self._model = AutoModelForCausalLM.from_pretrained(spec.name).eval()
+        self._device = device
+        self._model = AutoModelForCausalLM.from_pretrained(spec.name).to(device).eval()
         self._yes = self._tokenizer.convert_tokens_to_ids("yes")
         self._no = self._tokenizer.convert_tokens_to_ids("no")
         self._prefix = self._tokenizer.encode(_QWEN_PREFIX, add_special_tokens=False)
@@ -59,7 +60,7 @@ class Qwen3Scorer:
             ]
             encoded = self._tokenizer(texts, add_special_tokens=False, truncation=True, max_length=self._body)
             ids = [self._prefix + item + self._suffix for item in encoded["input_ids"]]
-            batch = self._tokenizer.pad({"input_ids": ids}, padding=True, return_tensors="pt")
+            batch = self._tokenizer.pad({"input_ids": ids}, padding=True, return_tensors="pt").to(self._device)
             with torch.no_grad():
                 logits = self._model(**batch).logits[:, -1, :]
             both = torch.stack([logits[:, self._no], logits[:, self._yes]], dim=1)
@@ -76,6 +77,7 @@ def main() -> None:
     parser.add_argument("--depth", type=int, default=20)
     parser.add_argument("--runs", help="comma-separated first-stage run names; default: every run")
     parser.add_argument("--no-remote-code", action="store_true")
+    parser.add_argument("--device", default="cpu", help="cpu or cuda")
     parser.add_argument("--bf16", action="store_true", help="bfloat16 autocast (AMX); faster on CPU")
     parser.add_argument("--limit", type=int, default=0, help="smoke test: score only N pairs")
     args = parser.parse_args()
@@ -112,7 +114,7 @@ def main() -> None:
             print(f"SKIP {spec.name}: complete", flush=True)
             continue
         try:
-            scorer = Qwen3Scorer(spec) if spec.kind == "qwen3" else CrossEncoderScorer(spec)
+            scorer = (Qwen3Scorer if spec.kind == "qwen3" else CrossEncoderScorer)(spec, args.device)
             started = saved = time.time()
             for start in range(0, len(todo), 64):
                 part = todo[start : start + 64]
