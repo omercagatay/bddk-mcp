@@ -58,6 +58,7 @@ Measured on 2026-11-30 against a throwaway corpus file built from `seed_data/` (
 | bge-m3 | bge-reranker-v2-m3 | 0.806 | 0.919 | 0.994 |
 | multilingual-e5-large | bge-reranker-v2-m3 | 0.806 | 0.931 | 0.981 |
 | turkish-e5-large | bge-reranker-v2-m3 | 0.800 | 0.925 | 0.981 |
+| multilingual-e5-base | Qwen3-Reranker-0.6B | 0.581 | 0.856 | 0.975 |
 | bm25 only | none | 0.494 | 0.744 | 0.912 |
 
 Paired differences (bootstrap, 95 %):
@@ -66,6 +67,10 @@ Paired differences (bootstrap, 95 %):
 - production + mMiniLM against production: hit@1 +0.119 [0.050, 0.188], hit@5 +0.075 [0.025, 0.131].
 - bge-m3 + bge-reranker-v2-m3 against production + bge-reranker-v2-m3: hit@1 +0.019 [0.000, 0.044], hit@5 +0.025 [0.006, 0.050].
 - the Turkish fine-tune of the reranker against the original: hit@1 0.000 [-0.031, 0.031].
+
+`Qwen3-Reranker-0.6B` was scored on three hybrid runs only (production, bge-m3, turkish-e5-large), with a
+hand-written scoring loop under bfloat16 that was not checked against a reference implementation; its
+low hit@1 may be the model or that loop.
 
 Missed questions were classified by an agent (`failure_classes.json`): with a reranker the remaining
 misses are mostly "right document, wrong provision"; vocabulary mismatch falls from 12 to 2 cases.
