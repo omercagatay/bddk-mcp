@@ -74,6 +74,7 @@ def main() -> None:
     parser.add_argument("--questions", required=True)
     parser.add_argument("--reranker", required=True, help="reranker name, or 'all'")
     parser.add_argument("--depth", type=int, default=20)
+    parser.add_argument("--runs", help="comma-separated first-stage run names; default: every run")
     parser.add_argument("--no-remote-code", action="store_true")
     parser.add_argument("--bf16", action="store_true", help="bfloat16 autocast (AMX); faster on CPU")
     parser.add_argument("--limit", type=int, default=0, help="smoke test: score only N pairs")
@@ -85,7 +86,10 @@ def main() -> None:
     (out / "rerank").mkdir(parents=True, exist_ok=True)
     questions = {question["id"]: question["question"] for question in json.loads(Path(args.questions).read_text())}
     wanted: dict[str, set[int]] = {qid: set() for qid in questions}
+    only = set(args.runs.split(",")) if args.runs else None
     for run_file in sorted((out / "runs").glob("*.json")):
+        if only is not None and run_file.stem not in only:
+            continue
         for qid, hits in json.loads(run_file.read_text()).items():
             wanted[qid].update(int(rowid) for rowid, _ in hits[: args.depth])
     conn = sqlite3.connect(f"file:{args.corpus}?mode=ro", uri=True)
