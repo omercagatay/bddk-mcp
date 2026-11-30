@@ -63,7 +63,7 @@ class Qwen3Scorer:
             with torch.no_grad():
                 logits = self._model(**batch).logits[:, -1, :]
             both = torch.stack([logits[:, self._no], logits[:, self._yes]], dim=1)
-            scores.extend(float(value) for value in torch.log_softmax(both, dim=1)[:, 1].exp())
+            scores.extend(float(value) for value in (both[:, 1] - both[:, 0]).float())
         return scores
 
 
@@ -75,6 +75,7 @@ def main() -> None:
     parser.add_argument("--reranker", required=True, help="reranker name, or 'all'")
     parser.add_argument("--depth", type=int, default=20)
     parser.add_argument("--no-remote-code", action="store_true")
+    parser.add_argument("--bf16", action="store_true", help="bfloat16 autocast (AMX); faster on CPU")
     parser.add_argument("--limit", type=int, default=0, help="smoke test: score only N pairs")
     args = parser.parse_args()
     import torch
@@ -111,7 +112,8 @@ def main() -> None:
             started = saved = time.time()
             for start in range(0, len(todo), 64):
                 part = todo[start : start + 64]
-                scores = scorer.score([(questions[qid], texts[rowid]) for qid, rowid in part])
+                with torch.autocast("cpu", dtype=torch.bfloat16, enabled=args.bf16):
+                    scores = scorer.score([(questions[qid], texts[rowid]) for qid, rowid in part])
                 for (qid, rowid), score in zip(part, scores, strict=True):
                     cache.setdefault(qid, {})[str(rowid)] = score
                 if time.time() - saved > 120 and not args.limit:
