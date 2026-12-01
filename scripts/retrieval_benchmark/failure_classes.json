@@ -1,0 +1,332 @@
+[
+ {
+  "case": "A_uretim:P1-18",
+  "class": "YAKIN_KONU",
+  "note": "Getirilenler gayrimenkul değerleme konulu Kredi Riski Azaltım Tebliği; ardışık üç kez aynı uzman kuralı Sorunlu Alacak Rehberi'nde, kelime örtüşmesi yok."
+ },
+ {
+  "case": "A_uretim:P1-19",
+  "class": "KELIME",
+  "note": "\"Onay yetkisi/yeniden ele alınması\" ile \"devredilen kredi açma yetkisi/gözden geçirilir\" eşleşmedi; \"bir kez\", \"şube\" kelimeli alakasız pasajlar geldi."
+ },
+ {
+  "case": "A_uretim:P1-20",
+  "class": "KELIME",
+  "note": "\"Kredi değerlendiren kurul/çoğunluk\" ile \"kredi komitesi/oy çokluğu\" eşleşmedi; birleşme ve hisse değişimi onayı getirildi."
+ },
+ {
+  "case": "A_uretim:P1-21",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge Bağış ve Yardım Yönetmeliği ikinci sırada; aynı belgenin başka fıkrası (6978) getirildi."
+ },
+ {
+  "case": "A_uretim:P1-22",
+  "class": "KELIME",
+  "note": "\"Güvence yazısı\" yerine \"Yönetim Beyanı\" geçiyor; sistem bilgi sistemleri bağımsız denetim belgelerini getirdi."
+ },
+ {
+  "case": "A_uretim:P1-23",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Ülke Riski Rehberi top3'te; 28. paragraf getirildi, gold 31. paragraf (döviz cinsine göre toplulaştırma) atlandı."
+ },
+ {
+  "case": "A_uretim:P1-24",
+  "class": "KELIME",
+  "note": "\"Dışarıdan veri sağlayıcı/yanlış fiyat\" ile \"üçüncü taraf fiyatlama hizmeti\" eşleşmedi; menkul kıymetleştirme pasajları geldi."
+ },
+ {
+  "case": "A_uretim:P1-25",
+  "class": "KELIME",
+  "note": "\"Kendi isteğiyle faaliyetine son\" ile \"iradi tasfiye/ilan\" eşleşmedi; mevduat zamanaşımı gibi alakasız pasajlar geldi."
+ },
+ {
+  "case": "A_uretim:P1-26",
+  "class": "YAZIM",
+  "note": "Türkçe karaktersiz sorguda ilk 3 genel \"duzenleme@bddk.org.tr\" giriş metinli taslaklar; belge ilk 10'da bile yok."
+ },
+ {
+  "case": "A_uretim:P1-27",
+  "class": "YAZIM",
+  "note": "Karaktersiz yazılmış; ilk 3 piyasa riski ve SPK Kanunu pasajları. Gold belge 6. sırada, \"üst üste\" kelimesi SPK'ya çekmiş."
+ },
+ {
+  "case": "A_uretim:P1-31",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge (İDD Tebliği, doc 1305) top3'te iki kez; TO tabanını veren 36. paragraf yerine komşu paragraflar geldi."
+ },
+ {
+  "case": "A_uretim:P2-03",
+  "class": "KELIME",
+  "note": "\"Batık kredi/ev satışı\" ile \"sorunlu alacak/sulh yoluyla edinilen taşınmaz\" eşleşmedi; alakasız tablo ve rehber pasajları geldi."
+ },
+ {
+  "case": "A_uretim:P2-05",
+  "class": "KELIME",
+  "note": "\"Müşteri notlama sistemi/izin öncesi kullanım\" ile \"İDD/tecrübe testi\" eşleşmedi; alakasız sermaye pasajları geldi."
+ },
+ {
+  "case": "A_uretim:P2-10",
+  "class": "KELIME",
+  "note": "\"Ekspertiz firması/güvence\" ile \"değerleme kuruluşu/teminat mektubu\" eşleşmedi; teminat ve gayrimenkul geçen başka pasajlar geldi."
+ },
+ {
+  "case": "A_uretim:P2-11",
+  "class": "GOLD_SORUNU",
+  "note": "7767 başarı puanını tanımlıyor (yazılı-sözlü ortalaması); soru \"başarı puanı\" diyor, gold ise sözlü sınav puanı. Soru belirsiz."
+ },
+ {
+  "case": "A_uretim:P2-12",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Operasyonel Risk Rehberi top3'te; 5714 ve 5699 getirildi, gold faaliyet kolları paragrafı 23 atlandı."
+ },
+ {
+  "case": "A_uretim:P2-15",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge top3'te tamamen (498/499/501 yakın paragraflar); \"30 gün gecikme\" maddesinin olduğu liste sonu parçası getirilemedi."
+ },
+ {
+  "case": "A_uretim:P2-20",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "gold_doc_rank 2 ama top3'te gold belge yok (tutarsız); getirilenler Kredi Riski Azaltım Tebliği gayrimenkul değerleme pasajları."
+ },
+ {
+  "case": "A_uretim:P2-28",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Üçü de gold belgeden (KKR Rehberi) ama gözden geçirme sıklığı paragrafı 69 yerine 3, 67, komşular geldi."
+ },
+ {
+  "case": "A_uretim:P2-35",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Uzaktan Kimlik Tespiti Yönetmeliği top3'te; zayıf ışık madde 9 yerine fıkra 5 pasajları geldi."
+ },
+ {
+  "case": "A_uretim:P3-07",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Üçü de gold belgeden; ilave risk ölçümü sıklığı (fıkra 4) yerine madde 13 ve komşu fıkralar getirildi."
+ },
+ {
+  "case": "A_uretim:P3-14",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge ikinci sırada (madde 9 yemin); yedi iş günü içindeki fıkra 3 yerine fıkra 1 başlığı getirildi."
+ },
+ {
+  "case": "A_uretim:P3-17",
+  "class": "YAKIN_KONU",
+  "note": "KKR/stres testi pasajları geldi (aynı konu, farklı belge); piyasa riski rehberindeki \"bir ayı geçmemeli\" hükmü bulunamadı."
+ },
+ {
+  "case": "A_uretim:P3-19",
+  "class": "KELIME",
+  "note": "\"Kriz kurtarma planı/tatbikat\" ile \"önlem planı/simülasyon\" eşleşmedi; iş sürekliliği test pasajları geldi."
+ },
+ {
+  "case": "A_uretim:P3-21",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge ilk iki sırada; mal beyanı (madde 10) yerine şube açma ve görevden ayrılma fıkraları geldi."
+ },
+ {
+  "case": "A_uretim:P3-22",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Üçü de Genelge 2011/1'den; gold ücret kapsamı listesi yerine giriş ve XML pasajları geldi."
+ },
+ {
+  "case": "A_uretim:P3-30",
+  "class": "YAKIN_KONU",
+  "note": "Üstte SPK Kanunu'nun aynı kalıplı Kurul nisabı (beş üye/dört oy) çıktı; karaktersiz \"bddk\" ayırt edilemedi, gold belge 9. sırada."
+ },
+ {
+  "case": "A_uretim:P4-04",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge (Faaliyet Raporu Yönetmeliği) ikinci sırada; komşu fıkra 2 (6930) getirildi, uyuşmazlık görüşü fıkra 3 atlandı."
+ },
+ {
+  "case": "A_uretim:P4-06",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Üçü de YP Net Genel Pozisyon Yönetmeliği'nden; Kurul'un oranı 4 kat artırma yetkisi (madde) yerine amaç/tanım pasajları geldi."
+ },
+ {
+  "case": "A_uretim:P4-12",
+  "class": "YAKIN_KONU",
+  "note": "BHFOR Yönetmeliği ve NSFR pasajları geldi (aynı konu); koşullu erken kapanma oranını veren Genelge 2025/1 bulunamadı."
+ },
+ {
+  "case": "A_uretim:P4-17",
+  "class": "KELIME",
+  "note": "\"Katılmayan murakıp/görüş\" ile \"muhalefet şerhi\" eşleşmedi; bilgi sistemleri denetçi raporu pasajları geldi."
+ },
+ {
+  "case": "A_uretim:P4-18",
+  "class": "KELIME",
+  "note": "\"Baştan söz verilmiş prim\" ile \"garanti edilmiş değişken ücret\" eşleşmedi; Kurul kararları ve genel ücret pasajları geldi."
+ },
+ {
+  "case": "A_uretim:P4-22",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "İkisi gold belgeden (Operasyonel Risk Hesaplama Tebliği); kayıp veri seti çıkarma kuralı (fıkra 4) yerine fıkra 1-3 geldi."
+ },
+ {
+  "case": "A_uretim:P4-26",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Üçü de gold belgeden; denetçinin denetlenende görev alma yasağı (madde 41) yerine başdenetçi şartları geldi. Vaka soruda iki kavram var."
+ },
+ {
+  "case": "A_uretim:P4-37",
+  "class": "KELIME",
+  "note": "\"Kredi tavanı/üç yılı aşan proje finansmanı\" ile \"kredi sınırları/kalkınma bankası\" eşleşmedi; \"proje finansmanı\" kelimesi geçen pasajlar geldi."
+ },
+ {
+  "case": "A_uretim:P4-40",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Üçü de gold belgeden (KKR Hesaplama Tebliği); alfa 1,4 değerini veren fıkra 6 yerine alfa geçen diğer fıkralar geldi."
+ },
+ {
+  "case": "B_uretim+reranker:P1-19",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge ikinci sırada; komşu paragraf 32 (5779) getirildi, paragraf 33 (gözden geçirme) atlandı."
+ },
+ {
+  "case": "B_uretim+reranker:P1-22",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Genelge 2010/3 birinci sırada ama genel giriş (4803) getirildi, Yönetim Beyanı içeriği olan 4805 değil."
+ },
+ {
+  "case": "B_uretim+reranker:P1-26",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge ilk sırada; fıkra 2 (7733) getirildi, bildirim sıklığını veren madde 5 fıkra 1 değil. Karaktersiz sorgu."
+ },
+ {
+  "case": "B_uretim+reranker:P2-03",
+  "class": "YAKIN_KONU",
+  "note": "Bankacılık Kanunu md. 143 (VYŞ), Sorunlu Alacak Rehberi geldi (aynı konu); VYŞ Yönetmeliği taşınmaz satış kuralı bulunamadı."
+ },
+ {
+  "case": "B_uretim+reranker:P2-06",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Üçü de gold belgeden (İDD rehberi); kopya/CD-ROM paragrafı 14 yerine paragraf 13, 18, 22 geldi."
+ },
+ {
+  "case": "B_uretim+reranker:P2-11",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge ilk sırada ama madde 13 (yazılı sınav) ve başka yönetmeliğin sözlü sınav pasajları geldi. Soru belirsiz (bkz. A)."
+ },
+ {
+  "case": "B_uretim+reranker:P2-12",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge ilk sırada; 5699 getirildi, faaliyet kolları paragrafı 23 reranker ile de üste çıkmadı."
+ },
+ {
+  "case": "B_uretim+reranker:P2-15",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge ilk sırada ve 8. sıra; \"30 gün gecikme\" maddesini içeren parça yerine paragraf 259 ve 261 geldi."
+ },
+ {
+  "case": "B_uretim+reranker:P2-20",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "gold_doc_rank 1 ama top3'te gold belge yok (tutarsız); Kredi Riski Azaltım ve Karşılık Yönetmeliği teminat değerleme pasajları geldi."
+ },
+ {
+  "case": "B_uretim+reranker:P3-14",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Üçü de gold belgeden; yedi iş günü içinde gönderim (fıkra 3) yerine madde 4-9 komşu fıkralar geldi."
+ },
+ {
+  "case": "B_uretim+reranker:P3-19",
+  "class": "KELIME",
+  "note": "Reranker de kurtaramadı; aday havuzunda \"önlem planı/simülasyon gözlemcisi\" yok, iş sürekliliği test pasajları geldi."
+ },
+ {
+  "case": "B_uretim+reranker:P3-21",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Üçü de gold belgeden; mal beyanı (madde 10) yerine görev değişikliği fıkraları geldi."
+ },
+ {
+  "case": "B_uretim+reranker:P3-40",
+  "class": "GOLD_SORUNU",
+  "note": "Gold sadece vade uyumsuzluğu tanımı (madde 58/1); üç ay kuralı başka fıkrada. Gold cevabı tam taşımıyor, çok kavramlı vaka."
+ },
+ {
+  "case": "B_uretim+reranker:P4-06",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "İkisi gold belgeden; Kurul'un 4 kat artırma yetkisi yerine hesaplama ve konsolide fıkraları ve Kurul kararı geldi."
+ },
+ {
+  "case": "B_uretim+reranker:P4-17",
+  "class": "KELIME",
+  "note": "\"Katılmayan murakıp\" ile \"muhalefet şerhi\" eşleşmedi; reranker bilgi sistemleri denetçi raporu pasajlarını seçti."
+ },
+ {
+  "case": "B_uretim+reranker:P4-18",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge (Ücretlendirme Rehberi) ikinci sırada; \"garanti edilmiş\" paragrafı 25 yerine tanımlar ve genel pasajlar geldi."
+ },
+ {
+  "case": "B_uretim+reranker:P4-22",
+  "class": "YAKIN_KONU",
+  "note": "Muhasebe, afet karşılığı ve iç sistemler kayıp verisi pasajları geldi (aynı konu, farklı belge); gold belge 5. sırada."
+ },
+ {
+  "case": "C_en_iyi:P1-22",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge ilk sırada ama genel giriş (4803) getirildi; Yönetim Beyanı içeriği 4805 6. sırada kaldı."
+ },
+ {
+  "case": "C_en_iyi:P1-26",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge üçüncü sırada (7733 fıkra 2); madde 5 fıkra 1 getirilemedi, yabancı banka faaliyet raporu pasajları öne geçti. Karaktersiz."
+ },
+ {
+  "case": "C_en_iyi:P2-06",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Üçü de gold belgeden; kopya/CD-ROM paragrafı 14 komşu paragraflar 13, 18, 22 arkasında 8. sırada."
+ },
+ {
+  "case": "C_en_iyi:P2-11",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge ilk sırada ama madde 13 ve başka yönetmeliğin sözlü sınav pasajları geldi. Soru belirsiz (bkz. A)."
+ },
+ {
+  "case": "C_en_iyi:P2-12",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge ilk sırada; 5699 ve 5711 getirildi, faaliyet kolları paragrafı 23 9. sırada."
+ },
+ {
+  "case": "C_en_iyi:P2-15",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge ilk sırada; \"30 gün gecikme\" içeren liste sonu parçası yerine paragraf 259 ve 261 geldi."
+ },
+ {
+  "case": "C_en_iyi:P3-14",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge ikinci/üçüncü sırada; fıkra 3 yerine madde 4 ve fıkra 2 geldi, Banka Kartları Yönetmeliği de karıştı."
+ },
+ {
+  "case": "C_en_iyi:P3-19",
+  "class": "KELIME",
+  "note": "bge-m3 de \"kriz kurtarma/tatbikat\" ile \"önlem planı/simülasyon\" bağını kuramadı; iş sürekliliği ve likidite pasajları geldi."
+ },
+ {
+  "case": "C_en_iyi:P3-40",
+  "class": "GOLD_SORUNU",
+  "note": "Gold sadece vade uyumsuzluğu tanımı (madde 58/1); üç ay kuralı başka fıkrada. Gold cevabı tam taşımıyor, çok kavramlı vaka."
+ },
+ {
+  "case": "C_en_iyi:P4-06",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge ilk sırada; Kurul'un 4 kat artırma yetkisi yerine hesaplama ve konsolide fıkraları ve Kurul kararı geldi."
+ },
+ {
+  "case": "C_en_iyi:P4-17",
+  "class": "KELIME",
+  "note": "\"Katılmayan murakıp\" ile \"muhalefet şerhi\" eşleşmedi; bilgi sistemleri denetçi raporu pasajları geldi, gold 3. belge."
+ },
+ {
+  "case": "C_en_iyi:P4-18",
+  "class": "DOGRU_BELGE_YANLIS_BOLUM",
+  "note": "Gold belge (Ücretlendirme Rehberi) 2. sırada; \"garanti edilmiş\" paragrafı 25 yerine genel ücret ve tanım pasajları geldi."
+ },
+ {
+  "case": "C_en_iyi:P4-22",
+  "class": "YAKIN_KONU",
+  "note": "Karşılık, iç sistemler kayıp verisi ve özkaynak pasajları geldi (aynı konu, farklı belge); gold belge 4. sırada."
+ }
+]
