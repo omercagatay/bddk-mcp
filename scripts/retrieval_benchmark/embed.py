@@ -68,7 +68,11 @@ def main() -> None:
     parser.add_argument("--model", required=True, help="model name, or 'all'")
     parser.add_argument("--queries", help="questions JSON; embeds the questions instead of the chunks")
     parser.add_argument("--batch-size", type=int, default=16)
-    parser.add_argument("--no-remote-code", action="store_true", help="skip models that need trust_remote_code")
+    parser.add_argument(
+        "--allow-remote-code",
+        action="store_true",
+        help="also run models whose repository code is downloaded and executed (trust_remote_code)",
+    )
     parser.add_argument("--device", default="cpu", help="cpu or cuda")
     parser.add_argument("--bf16", action="store_true", help="bfloat16 autocast (AMX); about 2.5x faster on CPU")
     parser.add_argument("--limit", type=int, default=0, help="smoke test: embed only the first N chunks")
@@ -76,8 +80,8 @@ def main() -> None:
     out = Path(args.out)
     specs = EMBEDDINGS if args.model == "all" else tuple(embedding_by_name(name) for name in args.model.split(","))
     for spec in specs:
-        if args.no_remote_code and spec.trust_remote_code:
-            print(f"SKIP {spec.name}: needs trust_remote_code", flush=True)
+        if spec.trust_remote_code and not args.allow_remote_code:
+            print(f"SKIP {spec.name}: needs --allow-remote-code", flush=True)
             continue
         target = out / ("qemb" if args.queries else "emb") / f"{spec.slug}.npy"
         target.parent.mkdir(parents=True, exist_ok=True)

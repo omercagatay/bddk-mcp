@@ -80,11 +80,12 @@ misses are mostly "right document, wrong provision"; vocabulary mismatch falls f
 ```bash
 B=/tmp/bddk-bench; S=scripts/retrieval_benchmark
 uv run bddk-mcp build --corpus $B/corpus.sqlite            # throwaway file outside every checkout
-uv run python $S/embed.py --corpus $B/corpus.sqlite --out $B/out --model all --no-remote-code --bf16
-uv run python $S/embed.py --corpus $B/corpus.sqlite --out $B/out --model all --no-remote-code --queries $S/questions.json
+uv run python $S/embed.py --corpus $B/corpus.sqlite --out $B/out --model all --bf16
+uv run python $S/embed.py --corpus $B/corpus.sqlite --out $B/out --model all --queries $S/questions.json
 uv run python $S/retrieve.py --corpus $B/corpus.sqlite --out $B/out --questions $S/questions.json
-uv run python $S/rerank.py --corpus $B/corpus.sqlite --out $B/out --questions $S/questions.json --reranker all --no-remote-code --bf16
+uv run python $S/rerank.py --corpus $B/corpus.sqlite --out $B/out --questions $S/questions.json --reranker all --bf16
 uv run python $S/metrics.py --corpus $B/corpus.sqlite --out $B/out --questions $S/questions.json --judgments $S/judgments.json
 ```
 
-`--device cuda` is accepted by `embed.py` and `rerank.py` but has not been run.
+Models that need `trust_remote_code` are skipped unless `--allow-remote-code` is passed, because that
+downloads and executes code from the model repository. `--device cuda` is accepted by `embed.py` and `rerank.py` but has not been run.

@@ -76,8 +76,11 @@ def main() -> None:
     parser.add_argument("--reranker", required=True, help="reranker name, or 'all'")
     parser.add_argument("--depth", type=int, default=20)
     parser.add_argument("--runs", help="comma-separated first-stage run names; default: every run")
-    parser.add_argument("--no-remote-code", action="store_true")
-    parser.add_argument("--device", default="cpu", help="cpu or cuda")
+    parser.add_argument(
+        "--allow-remote-code",
+        action="store_true",
+        help="also run models whose repository code is downloaded and executed (trust_remote_code)",
+    )
     parser.add_argument("--bf16", action="store_true", help="bfloat16 autocast (AMX); faster on CPU")
     parser.add_argument("--limit", type=int, default=0, help="smoke test: score only N pairs")
     args = parser.parse_args()
@@ -100,8 +103,8 @@ def main() -> None:
 
     specs = RERANKERS if args.reranker == "all" else (reranker_by_name(args.reranker),)
     for spec in specs:
-        if args.no_remote_code and spec.trust_remote_code:
-            print(f"SKIP {spec.name}: needs trust_remote_code", flush=True)
+        if spec.trust_remote_code and not args.allow_remote_code:
+            print(f"SKIP {spec.name}: needs --allow-remote-code", flush=True)
             continue
         target = out / "rerank" / f"{spec.slug}.json"
         cache: dict[str, dict[str, float]] = json.loads(target.read_text()) if target.exists() else {}
