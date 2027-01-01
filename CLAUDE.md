@@ -20,7 +20,7 @@ The owner has given the orchestrating Claude Code session that maintains this re
 
 ## Subagent models
 
-The tiers of "Delegation and model choice" in AGENTS.md map to Claude models as follows: smallest model is Haiku, middle model is Sonnet, strongest subagent model is Opus. The top tier is the model class above Opus (Fable, or Mythos when the owner runs the session on it). Pass `model` explicitly on every Agent call and on every `agent()` call of a workflow, because an omitted `model` falls back to the agent definition's model or the session's model. For the top-tier review that AGENTS.md describes, pass `fable`. The Agent tool has no Mythos value: a subagent could reach Mythos only by inheriting the model of a session the owner runs on it, and that path has not been tested.
+The tiers of "Delegation and model choice" in AGENTS.md map to Claude models as follows: smallest model is Haiku, middle model is Sonnet, strongest subagent model is Opus. The top tier is the model class above Opus (Fable, or Mythos when the owner runs the session on it). Pass `model` explicitly on every Agent call and on every `agent()` call of a workflow, because an omitted `model` falls back to the agent definition's model or the session's model. The review of rejected regions and tables against page images in document repair goes to Opus. For the top-tier review that AGENTS.md describes, pass `fable`. The Agent tool has no Mythos value: a subagent could reach Mythos only by inheriting the model of a session the owner runs on it, and that path has not been tested.
 
 ## Advisor
 
